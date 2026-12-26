@@ -1,0 +1,20 @@
+{
+  "name": "appium-mydemoapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/tc01-login.js && node tests/login-negatif.js && node tests/keranjang.js && node tests/sort.js && node tests/checkout.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "webdriverio": "^10.1.0"
+  }
+}
