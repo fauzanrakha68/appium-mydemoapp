@@ -1,5 +1,7 @@
 # Appium Mobile Testing - My Demo App (Android)
 
+[![Mobile Test](https://github.com/fauzanrakha68/appium-mydemoapp/actions/workflows/mobile-test.yml/badge.svg)](https://github.com/fauzanrakha68/appium-mydemoapp/actions/workflows/mobile-test.yml)
+
 Pengujian manual dan otomasi pada Sauce Labs My Demo App (React Native).
 
 ## Tools
