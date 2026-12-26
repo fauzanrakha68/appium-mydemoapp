@@ -1,0 +1,51 @@
+name: Mobile Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instal dependensi dan Appium
+        run: |
+          npm ci
+          npm i -g appium@3.9.1
+          appium driver install uiautomator2@8.7.3
+
+      - name: Unduh APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v1.3.0 --repo saucelabs/my-demo-app-rn --pattern "*.apk" --dir apk
+
+      - name: Aktifkan KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Jalankan test di emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: bash ci/run-tests.sh
+
+      - name: Simpan screenshot dan log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-test
+          path: |
+            screenshots/*.png
+            appium.log
