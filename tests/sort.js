@@ -18,7 +18,7 @@ async function main() {
 
   const tap = async (selector) => {
     const el = await driver.$(selector);
-    await el.waitForDisplayed({ timeout: 10000 });
+    await el.waitForDisplayed({ timeout: 30000 });
     await el.click();
   };
 

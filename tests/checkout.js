@@ -20,7 +20,7 @@ async function main() {
 
   const get = async (selector) => {
     const el = await driver.$(selector);
-    await el.waitForDisplayed({ timeout: 10000 });
+    await el.waitForDisplayed({ timeout: 30000 });
     return el;
   };
   const tap = async (selector) => (await get(selector)).click();

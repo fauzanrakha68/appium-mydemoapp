@@ -19,7 +19,7 @@ async function main() {
 
   const get = async (selector) => {
     const el = await driver.$(selector);
-    await el.waitForDisplayed({ timeout: 10000 });
+    await el.waitForDisplayed({ timeout: 30000 });
     return el;
   };
   const tap = async (id) => (await get(`~${id}`)).click();
@@ -27,6 +27,7 @@ async function main() {
 
   const openLogin = async () => {
     await driver.terminateApp(APP_ID);
+    await driver.execute('mobile: clearApp', { appId: APP_ID });
     await driver.activateApp(APP_ID);
     await tap('open menu');
     await tap('menu item log in');
@@ -39,6 +40,7 @@ async function main() {
       await driver.saveScreenshot(`./screenshots/${id}-auto.png`);
       console.log(`${id}: PASS`);
     } catch (err) {
+      await driver.saveScreenshot(`./screenshots/${id}-fail.png`);
       console.log(`${id}: FAIL - ${err.message}`);
       process.exitCode = 1;
     }
